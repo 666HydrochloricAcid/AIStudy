@@ -52,12 +52,44 @@ export function byDateAndAlphabeticalFolderFirst(cfg: GlobalConfiguration): Sort
   }
 }
 
+// title 앞의 번호를 읽는다. "1.10 제목" -> [1, 10], 번호가 없으면 null
+function titleNumber(file: QuartzPluginData): number[] | null {
+  const match = file.frontmatter?.title?.match(/^\s*(\d+(?:\.\d+)*)(?=[\s.:)]|$)/)
+  return match ? match[1].split(".").map(Number) : null
+}
+
+// 책 목차 순서: 번호 오름차순(1.9 다음 1.10), 번호 없는 글은 그 뒤에 제목순
+export const byTitleNumber: SortFn = (f1, f2) => {
+  const n1 = titleNumber(f1)
+  const n2 = titleNumber(f2)
+  if (n1 && !n2) return -1
+  if (!n1 && n2) return 1
+  if (n1 && n2) {
+    for (let i = 0; i < Math.max(n1.length, n2.length); i++) {
+      const diff = (n1[i] ?? -1) - (n2[i] ?? -1)
+      if (diff !== 0) return diff
+    }
+  }
+
+  const f1Title = f1.frontmatter?.title.toLowerCase() ?? ""
+  const f2Title = f2.frontmatter?.title.toLowerCase() ?? ""
+  return f1Title.localeCompare(f2Title)
+}
+
 type Props = {
   limit?: number
   sort?: SortFn
+  showDate?: boolean
 } & QuartzComponentProps
 
-export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort }: Props) => {
+export const PageList: QuartzComponent = ({
+  cfg,
+  fileData,
+  allFiles,
+  limit,
+  sort,
+  showDate = true,
+}: Props) => {
   const sorter = sort ?? byDateAndAlphabeticalFolderFirst(cfg)
   let list = allFiles.sort(sorter)
   if (limit) {
@@ -73,9 +105,11 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
         return (
           <li class="section-li">
             <div class="section">
-              <p class="meta">
-                {page.dates && <Date date={getDate(cfg, page)!} locale={cfg.locale} />}
-              </p>
+              {showDate && (
+                <p class="meta">
+                  {page.dates && <Date date={getDate(cfg, page)!} locale={cfg.locale} />}
+                </p>
+              )}
               <div class="desc">
                 <h3>
                   <a href={resolveRelative(fileData.slug!, page.slug!)} class="internal">

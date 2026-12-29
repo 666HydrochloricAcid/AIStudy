@@ -48,3 +48,9 @@
     text-align: right;
   }
 }
+
+// 폴더 페이지: 날짜 칸 없이 글 제목만 책 목차처럼 나열
+.folder-index .section-li > .section,
+.popover .folder-index .section {
+  grid-template-columns: 1fr auto !important;
+}
