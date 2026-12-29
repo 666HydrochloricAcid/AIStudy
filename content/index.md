@@ -12,3 +12,5 @@ title: AIStudy
 4. [[04-rnn/index|RNN & LSTM]]
 5. [[05-autoencoder/index|Autoencoder & VAE]]
 6. [[06-transformer/index|Transformer]]
+
+대학원 드가자 !
