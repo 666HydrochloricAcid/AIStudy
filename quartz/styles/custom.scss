@@ -23,3 +23,28 @@
 .callout.is-collapsed > .callout-content > * {
   display: none;
 }
+
+// 이전 글, 다음 글: 본문 아래 양쪽에 배치, 좁은 화면에서는 줄바꿈
+.prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  & > a.internal {
+    flex: 0 1 auto;
+    max-width: 100%;
+    background-color: transparent;
+
+    & > span {
+      display: block;
+      color: var(--darkgray);
+      font-size: 0.85rem;
+      font-weight: normal;
+    }
+  }
+
+  & > .next {
+    margin-left: auto;
+    text-align: right;
+  }
+}
