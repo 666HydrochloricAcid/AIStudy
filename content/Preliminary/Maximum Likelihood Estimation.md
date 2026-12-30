@@ -17,11 +17,11 @@ tags:
 > \hat{\theta}_{\text{MLE}}=\underset{\theta}{\arg\max}\prod_{i=1}^{N}p\left(x^{(i)};\theta\right)=\underset{\theta}{\arg\min}\left(-\sum_{i=1}^{N}\log p\left(x^{(i)};\theta\right)\right)
 > $$
 
-두 번째 등호는 $\log$가 순증가함수라 최대점의 위치를 바꾸지 않기 때문에 성립한다. 우변의 괄호 안을 **negative log-likelihood**(NLL)라고 부른다. 곱이 합으로 바뀌므로 미분이 쉽고, 작은 확률을 여러 번 곱할 때 생기는 underflow도 피할 수 있다.
+두 번째 등호는 $\log$가 strictly increasing이기 때문에 maximum point의 위치를 바꾸지 않기 때문에 성립한다. 우변의 괄호 안을 **negative log-likelihood**(NLL)라고 부른다. 곱이 합으로 바뀌므로 미분이 쉽고, 작은 확률을 여러 번 곱할 때 생기는 underflow도 피할 수 있다.
 
 # Loss Table
 
-지도학습에서는 $p(y\mid x;\theta)$에 같은 식을 적용한다. 분포를 고르면 loss가 정해진다.
+Supervised learning에서는 $p(y\mid x;\theta)$에 같은 식을 적용한다. 분포를 고르면 loss가 정해진다.
 
 | $y\mid x$의 분포 | NLL에서 나오는 loss |
 | --- | --- |
